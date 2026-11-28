@@ -1,30 +1,31 @@
 #pragma once
-
-#include <filesystem>
-#include <print>
+#include <ulix/rtprints.hpp>
+#include <ulix/types.hpp>
 #include <ulix/context.hpp>
 #include <ulix/screen.hpp>
 #include <ulix/callonce.hpp>
 #include <ulix/extensions/az.comments.hpp>
 
 namespace kl {
-    inline static constexpr auto showerr(ulx::stablestr<> info) {
-        std::println("\x1b[91mKubeLauncher Error:\x1b[0m {}", info);
+    template<typename... t_args>
+    inline static constexpr auto showerr(ulx::strvw fmt, const t_args&... args) noexcept {
+        ulx::rtprintln("\x1b[91mKubeLauncher Error:\x1b[0m {}", ulx::rtformat(fmt, args...));
+        ExitProcess(-1);
     }
-    
+
     inline static constexpr auto ensure_cachedir_exists(ulx::path cwd) -> void {
         auto cache_path = cwd.with("cache");
         if (cache_path.exists()) return;
-        if (!std::filesystem::create_directory(cache_path.str().cstr())) 
+        if (!std::filesystem::create_directory(cache_path.str().cstr()))
             showerr("failed to make cache directory");
     }
-    
+
     inline static ulx::wininfo window_info;
     inline static ulx::appinfo app_info;
     inline static ulx::renderinfo render_info;
     inline static ulx::path cwd;
     inline static ulx::path datas_dir;
-    
+
     inline static constexpr auto svg(ulx::strvw name) -> ulx::path {
         return datas_dir.with("images", "svgs", name).str();
     }

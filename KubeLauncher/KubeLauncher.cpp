@@ -1,5 +1,6 @@
 // #define ulx_opt_nologs
 // #define ulx_opt_noassert
+// #define ulx_opt_novkdebugs
 
 #include <appsetup.hpp>
 #include <widgets/topbar.hpp>

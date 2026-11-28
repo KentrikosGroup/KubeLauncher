@@ -17,10 +17,10 @@ namespace kl::ws {
     inline static constexpr auto topbar(ulx::context& ctx) -> ulx::element {
         return ulx::element("titlebar")
             .size(ulx::size::fullw(40))
-            .back({22, 22, 22})
+            .back(22, 22, 22)
             .box(ulx::horbox)
             .align(ulx::alignright)
-            
+
             .child(close_button.create(
                 [] ulx_lambda_pressed {
                     ctx.exit();
@@ -28,7 +28,7 @@ namespace kl::ws {
                 .size(48.5, 40)
                 .icon("icon", kl::svg("close.svg"), {25, 25})
             )
-            
+
             .child(max_button.create(
                 [] ulx_lambda_pressed {
                     if (ctx.win_maxed()) {
@@ -43,7 +43,7 @@ namespace kl::ws {
                     [] ulx_lambda_else { slf.icon("icon", kl::svg("rectangle.svg"), {25, 25}); }
                 )
             )
-            
+
             .child(min_button.create(
                 [] ulx_lambda_pressed {
                     ctx.win_min();
@@ -51,7 +51,7 @@ namespace kl::ws {
                 .size(48.5, 40)
                 .icon("icon", kl::svg("minimize.svg"), {25, 25})
             )
-            
+
             .child(ulx::element("alignleft-container")
                 .size(ulx::size::fulls())
                 .box(ulx::horbox)

@@ -5,6 +5,8 @@
 #include <appsetup.hpp>
 #include <widgets/topbar.hpp>
 
+#include <ulix/iterator.hpp>
+
 auto render(ulx::context& ctx) -> ulx::scene {
     return ulx::scene()
         .back(22, 22, 22)
@@ -20,6 +22,7 @@ auto render(ulx::context& ctx) -> ulx::scene {
 }
 
 auto main(int argc, char* argv[]) -> int {
+    ulx::m();
     kl::init(argv, render);
     return kl::exec(0, {});
 }

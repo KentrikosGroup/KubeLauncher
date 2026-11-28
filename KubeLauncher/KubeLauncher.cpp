@@ -22,7 +22,6 @@ auto render(ulx::context& ctx) -> ulx::scene {
 }
 
 auto main(int argc, char* argv[]) -> int {
-    ulx::m();
     kl::init(argv, render);
     return kl::exec(0, {});
 }

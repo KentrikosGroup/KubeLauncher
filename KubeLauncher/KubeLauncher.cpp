@@ -1,17 +1,8 @@
-// #define ULIXRELEASE
-#include "appsetup.hpp"
-#include "ulix/__inside_impl/texture_image_manager.hpp"
-#include "ulix/pixmap.hpp"
-#include "ulix/texture.hpp"
-#include "widgets/topbar.hpp"
+// #define ulx_opt_nologs
+// #define ulx_opt_noassert
 
-#include <ulix/gradbutton.hpp>
-#include <ulix/label.hpp>
-
-inline static auto Microsoft_Yahei = ulx::font("msyh.ttc");
-
-inline static auto tex = ulx::pixmap(kl::cwd.with("kentrikos.png"));
-inline static auto img = ulx::image(tex);
+#include <appsetup.hpp>
+#include <widgets/topbar.hpp>
 
 auto render(ulx::context& ctx) -> ulx::scene {
     return ulx::scene()
@@ -23,7 +14,7 @@ auto render(ulx::context& ctx) -> ulx::scene {
         .child(kl::ws::topbar(ctx))
         .child(ulx::texture("texture", kl::cwd.with("kentrikos.png"))
             .size(200, 200)
-    )
+        )
     ;
 }
 

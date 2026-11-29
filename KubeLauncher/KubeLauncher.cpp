@@ -2,11 +2,9 @@
 // #define ulx_opt_noassert
 // #define ulx_opt_novkdebugs
 
+#include "ulix/types.hpp"
 #include <appsetup.hpp>
 #include <widgets/topbar.hpp>
-
-auto pm = ulx::pixmap(ulx::path(R"(D:\KubeLauncher\KubeLauncher\kentrikos.png)"));
-auto img = ulx::image(pm);
 
 auto render(ulx::context& ctx) -> ulx::scene {
     return ulx::scene()
@@ -15,14 +13,12 @@ auto render(ulx::context& ctx) -> ulx::scene {
         .align(ulx::aligntop)
         .pad(0)
 
-        .child(kl::ws::topbar(ctx))
-        .child(ulx::element("texture").tex(img)
-            .size(200, 200)
-        )
-    ;
+        .child(kl::ws::topbar(ctx));
 }
 
 auto main(int argc, char* argv[]) -> int {
     kl::init(argv, render);
+    auto a = ulx::steady::now();
+    bool changed = false;
     return kl::exec(0, {});
 }

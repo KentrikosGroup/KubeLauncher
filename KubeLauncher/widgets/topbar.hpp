@@ -57,7 +57,7 @@ namespace kl::ws {
                 .box(ulx::horbox)
                 .align(ulx::alignleft)
 
-                .child(ulx::texture("icon", kl::svg("icon.svg"), ulx::size(25, 25), true)
+                .child(ulx::texture("icon", kl::svg("icon.svg"), ulx::size(25, 25))
                     .pos(ulx::point::center_to({25, 25}, {40, 40}))
                     .shadow({0, 0, 0, 50}, 10, 3, {0, 1})
                 )

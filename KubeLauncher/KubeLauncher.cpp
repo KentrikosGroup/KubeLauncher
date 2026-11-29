@@ -5,7 +5,8 @@
 #include <appsetup.hpp>
 #include <widgets/topbar.hpp>
 
-#include <ulix/iterator.hpp>
+auto pm = ulx::pixmap(ulx::path(R"(D:\KubeLauncher\KubeLauncher\kentrikos.png)"));
+auto img = ulx::image(pm);
 
 auto render(ulx::context& ctx) -> ulx::scene {
     return ulx::scene()
@@ -15,7 +16,7 @@ auto render(ulx::context& ctx) -> ulx::scene {
         .pad(0)
 
         .child(kl::ws::topbar(ctx))
-        .child(ulx::texture("texture", kl::cwd.with("kentrikos.png"))
+        .child(ulx::element("texture").tex(kl::cwd.with("kentrikos.png"))
             .size(200, 200)
         )
     ;

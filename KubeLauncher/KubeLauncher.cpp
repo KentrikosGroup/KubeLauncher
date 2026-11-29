@@ -16,7 +16,7 @@ auto render(ulx::context& ctx) -> ulx::scene {
         .pad(0)
 
         .child(kl::ws::topbar(ctx))
-        .child(ulx::element("texture").tex(kl::cwd.with("kentrikos.png"))
+        .child(ulx::element("texture").tex(img)
             .size(200, 200)
         )
     ;

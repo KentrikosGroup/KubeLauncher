@@ -1,19 +1,31 @@
 #pragma once
 #include "../appsetup.hpp"
-#include "ulix/align.hpp"
-#include "ulix/box.hpp"
-#include "ulix/element.hpp"
-#include "ulix/point.hpp"
-#include "ulix/size.hpp"
+#include <ulix/align.hpp>
+#include <ulix/box.hpp>
+#include <ulix/element.hpp>
+#include <ulix/point.hpp>
+#include <ulix/size.hpp>
 #include <ulix/gradbutton.hpp>
 #include <ulix/label.hpp>
 #include <ulix/texture.hpp>
 
 namespace kl::ws {
-    inline static auto close_button = ulx::gradbutton("close-button", ulx::color(22, 22, 22));
-    inline static auto max_button = ulx::gradbutton("max-button", ulx::color(22, 22, 22));
-    inline static auto min_button = ulx::gradbutton("min-button", ulx::color(22, 22, 22));
+    inline static auto close_button = ulx::gradbutton(
+        "close-button", ulx::color(22, 22, 22), ulx::color(196, 43, 28, 240), ulx::color(196, 43, 28, 255), 
+        [] ulx_lambda_pressed { ctx.exit(); }, 0 );
+    inline static auto max_button = ulx::gradbutton(
+        "max-button", ulx::color(22, 22, 22), ulx::color(60, 60, 60, 240), ulx::color(60, 60, 60, 225),
+        [] ulx_lambda_pressed {
+            if (ctx.win_maxed()) {
+                ctx.win_restore();
+                return;
+            } ctx.win_max();
+        }, 0 );
+    inline static auto min_button = ulx::gradbutton(
+        "min-button", ulx::color(22, 22, 22), ulx::color(60, 60, 60, 240), ulx::color(60, 60, 60, 225),
+        [] ulx_lambda_pressed { ctx.win_min(); }, 0 );
 
+    
     inline static constexpr auto topbar(ulx::context& ctx) -> ulx::element {
         return ulx::element("titlebar")
             .size(ulx::size::fullw(40))
@@ -21,33 +33,19 @@ namespace kl::ws {
             .box(ulx::horbox)
             .align(ulx::alignright)
 
-            .child(close_button.create(
-                [] ulx_lambda_pressed {
-                    ctx.exit();
-                }, ulx::color(196, 43, 28, 240), ulx::color(196, 43, 28, 255))
+    
+            .child(close_button.create()
                 .size(48.5, 40)
                 .icon(kl::svg("close.svg"), 25, 25)
             )
-
-            .child(max_button.create(
-                [] ulx_lambda_pressed {
-                    if (ctx.win_maxed()) {
-                        ctx.win_restore();
-                        return;
-                    } ctx.win_max();
-                }, ulx::color(60, 60, 60, 240), ulx::color(60, 60, 60, 225))
+            .child(max_button.create()
                 .size(48.5, 40)
-
                 .when(ctx.win_maxed(),
                     [] ulx_lambda_when { slf.icon(kl::svg("restore.svg"), 25, 25); },
                     [] ulx_lambda_else { slf.icon(kl::svg("rectangle.svg"), 25, 25); }
                 )
             )
-
-            .child(min_button.create(
-                [] ulx_lambda_pressed {
-                    ctx.win_min();
-                }, ulx::color(60, 60, 60, 240), ulx::color(60, 60, 60, 225))
+            .child(min_button.create()
                 .size(48.5, 40)
                 .icon(kl::svg("minimize.svg"), 25, 25)
             )
@@ -56,10 +54,8 @@ namespace kl::ws {
                 .size(ulx::size::fulls())
                 .box(ulx::horbox)
                 .align(ulx::alignleft)
-
                 .child(ulx::texture("icon", ulx::svg(kl::svg("icon.svg"), 25, 25))
                     .pos(ulx::point::center_to({25, 25}, {40, 40}))
-                    .shadow({0, 0, 0, 50}, 10, 3, {0, 1})
                 )
             );
     }

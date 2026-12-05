@@ -26,7 +26,7 @@ namespace kl::ws {
                     ctx.exit();
                 }, ulx::color(196, 43, 28, 240), ulx::color(196, 43, 28, 255))
                 .size(48.5, 40)
-                .icon("icon", kl::svg("close.svg"), {25, 25})
+                .icon(kl::svg("close.svg"), 25, 25)
             )
 
             .child(max_button.create(
@@ -39,8 +39,8 @@ namespace kl::ws {
                 .size(48.5, 40)
 
                 .when(ctx.win_maxed(),
-                    [] ulx_lambda_when { slf.icon("icon", kl::svg("restore.svg"), {25, 25}); },
-                    [] ulx_lambda_else { slf.icon("icon", kl::svg("rectangle.svg"), {25, 25}); }
+                    [] ulx_lambda_when { slf.icon(kl::svg("restore.svg"), 25, 25); },
+                    [] ulx_lambda_else { slf.icon(kl::svg("rectangle.svg"), 25, 25); }
                 )
             )
 
@@ -49,7 +49,7 @@ namespace kl::ws {
                     ctx.win_min();
                 }, ulx::color(60, 60, 60, 240), ulx::color(60, 60, 60, 225))
                 .size(48.5, 40)
-                .icon("icon", kl::svg("minimize.svg"), {25, 25})
+                .icon(kl::svg("minimize.svg"), 25, 25)
             )
 
             .child(ulx::element("alignleft-container")
@@ -57,7 +57,7 @@ namespace kl::ws {
                 .box(ulx::horbox)
                 .align(ulx::alignleft)
 
-                .child(ulx::texture("icon", kl::svg("icon.svg"), ulx::size(25, 25))
+                .child(ulx::texture("icon", ulx::svg(kl::svg("icon.svg"), 25, 25))
                     .pos(ulx::point::center_to({25, 25}, {40, 40}))
                     .shadow({0, 0, 0, 50}, 10, 3, {0, 1})
                 )

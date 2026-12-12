@@ -16,7 +16,7 @@ namespace kl {
     inline static constexpr auto ensure_cachedir_exists(ulx::path cwd) -> void {
         auto cache_path = cwd.with("cache");
         if (cache_path.exists()) return;
-        if (!std::filesystem::create_directory(cache_path.str().cstr()))
+        if (!std::filesystem::create_directory(cache_path.str().chars()))
             showerr("failed to make cache directory");
     }
 
@@ -39,9 +39,7 @@ namespace kl {
             .unattr(ulx::winattr::titledattr)
             .size(ulx::size::ratio(ulx::screen::w() * 0.8f, 0.625f))
             .min(ulx::size::ratio(ulx::screen::w() * 0.8f, 0.625f))
-            .max(ulx::screen::size())
-            .vtitlebar(40).vclose(48.5)
-            .vmin(48.5).vmax(48.5);
+            .max(ulx::screen::size());
         app_info = ulx::appinfo("KubeLauncher", cwd.with("cache"))
             .icon(datas_dir.with("images", "icon.ico"));
         render_info = ulx::renderinfo(render_callback);

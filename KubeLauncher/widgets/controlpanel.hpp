@@ -11,6 +11,8 @@ namespace kl::ws {
             .size(ulx::size::fulls())
             .back(22, 22, 22)
             .corner(8, ulx::tlanc)
-            .shadow(ulx::shadow(ulx::color(0, 0, 0, 64), 7.5).inset());
+            .shadow(ulx::shadow(ulx::color(0, 0, 0, 64), 7.5).inset())
+            .child(ulx::label("hw", "Hello, 世界", ulx::font("msyh.ttc")))
+        ;
     }
 }

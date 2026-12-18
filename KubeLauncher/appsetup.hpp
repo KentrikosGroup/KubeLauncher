@@ -9,7 +9,7 @@
 namespace kl {
     template<typename... t_args>
     inline static constexpr auto showerr(ulx::strvw fmt, const t_args&... args) noexcept {
-        ulx::rtprintln("\x1b[91mKubeLauncher Error:\x1b[0m {}", ulx::rtformat(fmt, args...));
+        ulx::println("\x1b[91mKubeLauncher Error:\x1b[0m {}", ulx::format(fmt, args...));
         ExitProcess(-1);
     }
 

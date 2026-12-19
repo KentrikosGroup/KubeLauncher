@@ -16,8 +16,8 @@ namespace kl::ws {
         .released(ulx::color(22, 22, 22))
         .hovered(ulx::color(196, 43, 28, 255))
         .pressed(ulx::color(190, 37, 22, 240), 0)
-        .clicked([] ulx_lambda_pressed { 
-            ctx.exit(); 
+        .clicked([] ulx_lambda_pressed {
+            ctx.exit();
         });
 
     inline static auto maxbtn = ulx::gradbtn()
@@ -30,13 +30,13 @@ namespace kl::ws {
                 return;
             } ctx.win_max();
         });
-    
+
     inline static auto minbtn = ulx::gradbtn()
         .released(ulx::color(22, 22, 22))
         .hovered(ulx::color(60, 60, 60, 225))
         .pressed(ulx::color(63, 63, 63, 240), 0)
-        .clicked([] ulx_lambda_pressed { 
-            ctx.win_min(); 
+        .clicked([] ulx_lambda_pressed {
+            ctx.win_min();
         });
 
     inline static auto insbtn = ulx::gradbtn()

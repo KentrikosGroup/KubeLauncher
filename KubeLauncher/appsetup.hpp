@@ -7,22 +7,12 @@
 
 
 namespace kl {
-    template<typename... t_args>
-    inline static constexpr auto showerr(ulx::strvw fmt, const t_args&... args) noexcept {
-        ulx::println("\x1b[91mKubeLauncher Error:\x1b[0m {}", ulx::format(fmt, args...));
-        ExitProcess(-1);
-    }
-
     inline static constexpr auto ensure_cachedir_exists(ulx::path cwd) -> void {
         auto cache_path = cwd.with("cache");
         if (cache_path.exists()) return;
-        if (!std::filesystem::create_directory(cache_path.str().chars()))
-            showerr("failed to make cache directory");
+        if (!cache_path.create_dir()) { ulx::println("kubelauncher: create cache directory failed"); ExitProcess(-1); }
     }
 
-    inline static ulx::wininfo window_info;
-    inline static ulx::appinfo app_info;
-    inline static ulx::renderinfo render_info;
     inline static ulx::path cwd;
     inline static ulx::path datas_dir;
 
@@ -30,25 +20,23 @@ namespace kl {
         return datas_dir.with("images", "svgs", name).str();
     }
 
-    inline void init(char* argv[], ulx::context::rendercallback render_callback) {
+    inline static constexpr auto exec(char* argv[], ulx::context::rendercallback render_callback) -> int {
         cwd = ulx::path(argv[0]).parent();
         datas_dir = cwd.with("datas");
-
         ensure_cachedir_exists(cwd);
-        window_info = ulx::wininfo("KubeLauncher")
-            .unattr(ulx::winattr::titledattr)
-            .size(ulx::size::ratio(ulx::screen::w() * 0.8f, 0.625f))
-            .min(ulx::size::ratio(ulx::screen::w() * 0.8f, 0.625f))
-            .max(ulx::screen::size());
-        app_info = ulx::appinfo("KubeLauncher", cwd.with("cache"))
-            .icon(datas_dir.with("images", "icon.ico"));
-        render_info = ulx::renderinfo(render_callback);
-    }
 
-    inline int exec(ulx::u64 delay, ulx::context::tickcallback tick) {
-        ulx::context ctx = ulx::context(app_info, window_info, render_info);
-        ctx.win_move(ulx::point::center_to(ctx.win_size(), ulx::screen::size()));
-        ctx.set_tick(tick, delay);
+        auto initalsize = ulx::size::ratio(ulx::screen::w() * 0.8f, 0.625f);
+        auto ctx = ulx::context(
+            ulx::appinfo("KubeLauncher", cwd.with("cache"))
+                .icon(datas_dir.with("images", "icon.ico")), 
+            ulx::wininfo("KubeLauncher")
+                .pos(ulx::point::center_to(initalsize, ulx::screen::size()))
+                .unattr(ulx::winattr::titledattr)
+                .size(initalsize)
+                .min(initalsize)
+                .max(ulx::screen::size()), 
+            ulx::renderinfo(render_callback)
+        );
 
         ctx.win_show();
         return ctx.exec();

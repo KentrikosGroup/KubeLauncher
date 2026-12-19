@@ -23,6 +23,5 @@ inline constexpr auto render(ulx::context& ctx) noexcept -> ulx::scene {
 }
 
 auto main(int argc, char* argv[]) noexcept -> int {
-    kl::init(argv, render);
-    return kl::exec(0, {});
+    return kl::exec(argv, render);
 }

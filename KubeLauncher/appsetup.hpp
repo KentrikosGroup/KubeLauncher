@@ -28,13 +28,13 @@ namespace kl {
         auto initalsize = ulx::size::ratio(ulx::screen::w() * 0.8f, 0.625f);
         auto ctx = ulx::context(
             ulx::appinfo("KubeLauncher", cwd.with("cache"))
-                .icon(datas_dir.with("images", "icon.ico")), 
+                .icon(datas_dir.with("images", "icon.ico")),
             ulx::wininfo("KubeLauncher")
                 .pos(ulx::point::center_to(initalsize, ulx::screen::size()))
                 .unattr(ulx::winattr::titledattr)
                 .size(initalsize)
                 .min(initalsize)
-                .max(ulx::screen::size()), 
+                .max(ulx::screen::size()),
             ulx::renderinfo(render_callback)
         );
 

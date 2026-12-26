@@ -9,7 +9,6 @@
 #include <ulix/gradbtn.hpp>
 #include <ulix/label.hpp>
 #include <ulix/texture.hpp>
-#include <ulix/fontmetrics.hpp>
 
 namespace kl::ws {
     inline static auto closebtn = ulx::gradbtn()
@@ -45,8 +44,6 @@ namespace kl::ws {
         .pressed(ulx::color(63, 63, 63, 240), 0);
 
     inline static constexpr auto titlebar(ulx::context& ctx) -> ulx::element {
-        ulx::f32 inslabel_w = ulx::widthof("No instances", ulx::font());
-
         return ulx::element("titlebar")
             .size(ulx::size::fullw(40))
             .back(22, 22, 22)
@@ -82,14 +79,13 @@ namespace kl::ws {
 
                 .child(ulx::element("insbtn", insbtn)
                     .pos(12.5, 7.5)
-                    .size(inslabel_w + 9 +   15 + 4.5, 25)
+                    .size(0 + 9 +   15 + 4.5, 25)
                     .corner(6)
                     .box(ulx::horbox)
 
-                    .child(ulx::label("current-instance", "No instances")
-                        .pos(4.5, 3)
-                    )
-
+                    .child(ulx::label("current-instance", "No instances").pos(4.5, 3))
+                    .call([] ulx_lambda_call { slf.size(28.5 + slf.get_curchild().get_w(), 25); })
+                    
                     .child(ulx::element("icon-container")
                         .pos(4.5, 0)
                         .size(15, 25)

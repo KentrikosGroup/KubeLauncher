@@ -3,6 +3,7 @@
 // #define ulx_opt_novkdebugs
 
 #include <appsetup.hpp>
+#include <ulix/texture.hpp>
 #include <widgets/titlebar.hpp>
 #include <widgets/sidebar.hpp>
 #include <widgets/controlpanel.hpp>

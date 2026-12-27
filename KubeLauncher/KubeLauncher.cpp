@@ -6,7 +6,7 @@
 #include <ulix/texture.hpp>
 #include <widgets/titlebar.hpp>
 #include <widgets/sidebar.hpp>
-#include <widgets/controlpanel.hpp>
+#include <widgets/panel.hpp>
 #include <ulix/layout.hpp>
 #include <ulix/box.hpp>
 
@@ -19,10 +19,14 @@ inline constexpr auto render(ulx::context& ctx) noexcept -> ulx::scene {
         .child(kl::ws::titlebar(ctx))
         .child(ulx::layout("alignleft-container", ulx::horbox)
             .child(kl::ws::sidebar())
-            .child(kl::ws::controlpanel())
+            .child(kl::ws::panel())
         );
 }
 
 auto main(int argc, char* argv[]) noexcept -> int {
-    return kl::exec(argv, render);
+    kl::init(argv);
+
+    kl::ws::init_titlebar();
+
+    return kl::exec(render);
 }

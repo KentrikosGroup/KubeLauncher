@@ -3,7 +3,6 @@
 // #define ulx_opt_novkdebugs
 
 #include <appsetup.hpp>
-#include <ulix/texture.hpp>
 #include <widgets/titlebar.hpp>
 #include <widgets/sidebar.hpp>
 #include <widgets/panel.hpp>
@@ -26,7 +25,7 @@ inline constexpr auto render(ulx::context& ctx) noexcept -> ulx::scene {
 auto main(int argc, char* argv[]) noexcept -> int {
     kl::init(argv);
 
-    kl::ws::init_titlebar();
+    kl::ws::texassets::init();
 
     return kl::exec(render);
 }

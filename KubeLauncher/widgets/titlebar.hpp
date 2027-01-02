@@ -22,12 +22,12 @@ namespace kl::ws {
             icon, expand;
 
         inline static constexpr auto init() noexcept -> void {
-            close   = kl::svg("close.svg", 25, 25);
-            min     = kl::svg("minimize.svg", 25, 25);
-            restore = kl::svg("restore.svg", 25, 25);
-            rect    = kl::svg("rectangle.svg", 25, 25);
-            icon    = kl::svg("icon.svg", 25, 25);
-            expand  = kl::svg("expand.svg", 15, 15);
+            close   = ulx::pixmap::from_svg(kl::svg("close.svg"), 25, 25);
+            min     = ulx::pixmap::from_svg(kl::svg("minimize.svg"), 25, 25);
+            restore = ulx::pixmap::from_svg(kl::svg("restore.svg"), 25, 25);
+            rect    = ulx::pixmap::from_svg(kl::svg("rectangle.svg"), 25, 25);
+            icon    = ulx::pixmap::from_svg(kl::svg("icon.svg"), 25, 25);
+            expand  = ulx::pixmap::from_svg(kl::svg("expand.svg"), 15, 15);
         }
     };
 

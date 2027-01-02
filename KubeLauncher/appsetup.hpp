@@ -1,10 +1,12 @@
 #pragma once
+#include <ulix/context_ci.hpp>
 #include <ulix/context.hpp>
+#include <ulix/point.hpp>
 #include <ulix/rtprints.hpp>
-#include <ulix/svg.hpp>
 #include <ulix/types.hpp>
 #include <ulix/screen.hpp>
 #include <ulix/extensions/az.comments.hpp>
+#include <ulix/winattr.hpp>
 
 
 namespace kl {
@@ -17,8 +19,8 @@ namespace kl {
     inline static ulx::path cwd;
     inline static ulx::path datas_dir;
 
-    inline static constexpr auto svg(ulx::strvw name, ulx::u32 w, ulx::u32 h) noexcept -> ulx::svg {
-        return ulx::svg(datas_dir.with("images", "svgs", name), w, h);
+    inline static constexpr auto svg(ulx::strvw name) noexcept -> ulx::path {
+        return datas_dir.with("images", "svgs", name);
     }
 
     inline static constexpr auto init(char* argv[]) noexcept -> void {
@@ -27,20 +29,18 @@ namespace kl {
         ensure_cachedir_exists(cwd);
     }
 
-    inline static constexpr auto exec(ulx::context::rendercallback render_callback) noexcept -> int {
-        auto initalsize = ulx::size::ratio(ulx::screen::w() * 0.8f, 0.625f);
+    inline static constexpr auto exec(ulx::context::rcallback render) noexcept -> int {
+        auto isize = ulx::size::ratio(ulx::screen::w() * 0.8f, 0.625f);
         auto ctx = ulx::context(
-            ulx::appinfo("KubeLauncher", cwd.with("cache"))
-                .icon(datas_dir.with("images", "icon.ico")),
-            ulx::wininfo("KubeLauncher")
-                .pos(ulx::point::center_to(initalsize, ulx::screen::size()))
-                .unattr(ulx::winattr::titledattr)
-                .size(initalsize)
-                .min(initalsize)
-                .max(ulx::screen::size()),
-            ulx::renderinfo(render_callback)
+            ulx::context_ci("KubeLauncher", "KubeLauncher", render, cwd.with("cache"))
+                .icon(datas_dir.with("images", "icon.ico"))
+                .attr(ulx::resizableattr | ulx::borderedattr)
+                .minsize(isize)
+                .maxsize(ulx::screen::size())
         );
 
+        ctx.win_move(ulx::point::center_to(isize, ulx::screen::size()));
+        ctx.win_resize(isize);
         ctx.win_show();
         return ctx.exec();
     }
